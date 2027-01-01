@@ -1,0 +1,68 @@
+{
+  "name": "dsh-qwen-tokenplan-media",
+  "version": "0.2.0",
+  "description": "Qwen Token Plan and custom-channel image, video, speech synthesis and transcription for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "TimeLord00",
+  "homepage": "https://github.com/TimeLord00/dsh-qwen-tokenplan-media#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TimeLord00/dsh-qwen-tokenplan-media.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TimeLord00/dsh-qwen-tokenplan-media/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "qwen",
+    "qwen-token-plan",
+    "image-generation",
+    "video-generation",
+    "text-to-speech",
+    "speech-to-text"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "scripts": {
+    "test": "node test/core.test.mjs",
+    "check": "node --check index.js && node --check client.js && node test/core.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

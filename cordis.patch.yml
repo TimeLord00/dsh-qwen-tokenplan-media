@@ -1,0 +1,3 @@
+- insert:
+    - id: qwen-tokenplan-media
+      name: dsh-qwen-tokenplan-media

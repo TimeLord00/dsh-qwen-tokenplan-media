@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+*.tgz
+
+# Local media output and scratch files
+qwen-media-output/
+tmp/
+temp/
